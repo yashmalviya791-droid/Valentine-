@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine, Momo?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  width: 90%;
+  max-width: 350px;
+  position: relative;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 1em;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: white;
+  color: #ff4d6d;
+  position: absolute;
+}
+
+/* heart explosion */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity: 1; }
+  to {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* flower rain */
+.flower {
+  position: fixed;
+  top: -50px;
+  font-size: 24px;
+  animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img src="momo.jpg" alt="Momo watching">
+
+  <h1>💘 Momo, will you be my Valentine? 💘</h1>
+  <p>saying no is dangerous momo is watching youu 👀</p>
+
+  <button class="yes" onclick="yesClick(event)">Yes 💕</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<script>
+/* NO button logic */
+let noClicks = 0;
+const maxClicks = 30;
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("click", () => {
+  noClicks++;
+  if (noClicks >= maxClicks) {
+    goToYesPage();
+    return;
+  }
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+
+/* YES click with heart explosion */
+function yesClick(e) {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.setProperty("--x", (Math.random()*200-100)+"px");
+    heart.style.setProperty("--y", (Math.random()*200-100)+"px");
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  }
+  setTimeout(goToYesPage, 600);
+}
+
+/* SECOND PAGE */
+function goToYesPage() {
+  document.body.innerHTML = `
+    <div style="
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#ff758c,#ff7eb3);
+      color:white;
+      text-align:center;
+      overflow:hidden;
+      padding:20px;
+    ">
+      <img src="couple.jpg" style="
+        width:90%;
+        max-width:320px;
+        border-radius:20px;
+        margin-bottom:20px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.3);
+      ">
+      <h1 style="font-size:3em;">YAY🥰💖</h1>
+      <p style="font-size:1.6em;">Best decision momo💋🌹</p>
+    </div>
+  `;
+
+  // flower rain
+  setInterval(() => {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random()*3+4)+"s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 7000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
